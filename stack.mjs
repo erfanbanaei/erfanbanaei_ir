@@ -1,0 +1,50 @@
+// Key, keycap label, [Persian, English], optional link, optional expanded title.
+export const stack = [
+ // Mobile and design
+ ['flutter','Flutter',['با فلاتر از یک پروژه برای اندروید، iOS و وب خروجی می‌گیرم. رندوم و هشیار مالی رو با همین ابزار ساختم.','I build for Android, iOS and the web from a single codebase. My Flutter projects include Random and Hoshyar Mali.'],'https://flutter.dev/'],
+ ['dart','Dart',['در هشیار مالی، محاسبهٔ قسط وام و نمایش نتیجه رو با دارت نوشتم.','I used Dart to calculate loan payments and display the results in Hoshyar Mali.'],'https://dart.dev/'],
+ ['kotlin','Kotlin',['وقتی روی بخش‌های بومی اندروید کار می‌کنم، کد برنامه رو با کاتلین می‌نویسم.','I use Kotlin to write the native Android parts of my apps.'],'https://kotlinlang.org/'],
+ ['swift','Swift',['برای دسترسی به قابلیت‌های بومی آیفون از سوئیفت استفاده می‌کنم.','I use Swift to integrate native iPhone features into my apps.'],'https://www.swift.org/'],
+ ['compose','Compose',['با جت‌پک کامپوز در کاتلین مشخص می‌کنم که صفحهٔ اپ اندروید در هر وضعیت چه شکلی باشه.','With Jetpack Compose, I use Kotlin to describe how an Android screen looks in each state.'],'https://developer.android.com/compose','Jetpack Compose'],
+ ['getx','GetX',['در سیجام برای مدیریت وضعیت فرم‌ها و جابه‌جایی بین صفحه‌های ثبت درخواست از GetX استفاده کردم.','I used GetX to manage form state and navigation through service requests in Sijaam.'],'https://pub.dev/packages/get'],
+ ['bloc','Bloc',['در فلاتر از Bloc استفاده می‌کنم تا منطق تغییر وضعیت برنامه رو از کد رابط کاربری جدا نگه دارم.','I use Bloc to keep state changes separate from the Flutter widgets that display them.'],'https://bloclibrary.dev/'],
+ ['dio','Dio',['در سیجام با Dio اطلاعات فرم‌ها رو به سرور می‌فرستم و وضعیت سفارش‌ها رو می‌گیرم.','I use Dio in Sijaam to submit forms to the server and retrieve order updates.'],'https://pub.dev/packages/dio'],
+ ['firebase','Firebase',['برای ورود کاربران، ذخیرهٔ داده‌ها و فرستادن اعلان به گوشی از سرویس‌های فایربیس استفاده می‌کنم.','I use Firebase for sign-in, data storage and push notifications.'],'https://firebase.google.com/'],
+ ['sqlite','SQLite',['در اپ ثبت ساعت کاری، زمان ورود و خروج رو با SQLite روی خود دستگاه ذخیره می‌کنم.','In WorkTime Tracker, I use SQLite to store clock-in and clock-out times on the device.'],'https://www.sqlite.org/'],
+ ['api','API',['داشبوردهای پنل مدیریت سیجام رو از طریق REST API به سرویس‌های سازمان وصل کردم.','I connected the Sijaam admin dashboards to internal services through REST APIs.'],null,'REST API'],
+ ['architecture','Clean',['در هشیار مالی منطق محاسبات مالی رو از صفحه‌های اپ و روش ذخیرهٔ داده‌ها جدا کردم.','In Hoshyar Mali, I separated the financial calculations from the interface and data storage.'],null,'Clean Architecture'],
+ ['ux','UI/UX',['در طراحی هشیار مالی، قسط و مجموع بازپرداخت دو وام رو کنار هم گذاشتم تا مقایسه‌شون راحت باشه.','I designed the loan comparison in Hoshyar Mali to show monthly payments and total repayments side by side.']],
+ ['figma','Figma',['قبل از کدنویسی، مسیر حرکت کاربر بین صفحه‌ها رو در فیگما امتحان می‌کنم و جزئیات رابط کاربری رو می‌چینم.','I use Figma to try out navigation flows and refine interface details before writing code.'],'https://www.figma.com/'],
+
+ // Web and data
+ ['typescript','TS',['جدول جست‌وجوی نت‌پورتز رو با تایپ‌اسکریپت ساختم. هر ردیف شمارهٔ پورت، اسم سرویس و پروتکل رو نشون می‌ده.','I built the NetPorts search table in TypeScript. Each row shows the port number, service name and protocol.'],'https://www.typescriptlang.org/','TypeScript'],
+ ['javascript','JS',['با جاوااسکریپت حرکت گوشی‌های بخش نمونه‌کارها رو با اسکرول صفحه هماهنگ کردم.','I used JavaScript to sync the phones in the project gallery with the way you scroll.'],null,'JavaScript'],
+ ['react','React',['رابط جست‌وجوی نت‌پورتز رو با ری‌اکت ساختم تا با وارد کردن شمارهٔ پورت یا نام سرویس، فهرست نتیجه‌ها به‌روز بشه.','I built the NetPorts search interface with React. The results update as you enter a port number or service name.'],'https://react.dev/'],
+ ['nextjs','Next.js',['با Next.js مرجع فارسی و انگلیسی نت‌پورتز و یک نسخهٔ دوزبانه از سایت شخصی‌ام رو ساختم.','I built the bilingual NetPorts reference and a Persian and English version of my portfolio with Next.js.'],'https://nextjs.org/'],
+ ['tailwind','Tailwind',['در نت‌پورتز برای تنظیم چیدمان و فاصله‌های جدول روی صفحه‌های کوچک و بزرگ از تیلویند استفاده کردم.','I used Tailwind CSS for the layout and spacing of the NetPorts table on small and large screens.'],'https://tailwindcss.com/','Tailwind CSS'],
+ ['html','HTML',['با HTML ساختار صفحه رو می‌چینم، از منوی بالای سایت تا عنوان بخش‌ها و فرم تماس.','I use HTML to structure the page, from the navigation and section headings to the contact form.'],'https://html.spec.whatwg.org/'],
+ ['css','CSS',['عمق قاب گوشی‌ها و حالت فشردهٔ کلیدهای همین بخش رو با تبدیل‌های سه‌بعدی و سایه‌های CSS ساختم.','I used CSS transforms and shadows to give the phones depth and make these keys press down.'],'https://www.w3.org/Style/CSS/'],
+ ['shadcn','shadcn',['در نسخهٔ Next.js سایت شخصی‌ام، اجزای آمادهٔ shadcn/ui رو با طراحی سایت هماهنگ کردم.','I adapted shadcn/ui components to the design of my Next.js portfolio.'],'https://ui.shadcn.com/','shadcn/ui'],
+ ['pwa','PWA',['نت‌پورتز رو طوری ساختم که بتونی نصبش کنی و حتی بدون اینترنت هم فهرست پورت‌ها رو ببینی.','I made NetPorts installable so you can browse the port reference offline.'],null,'Progressive Web App'],
+ ['php','PHP',['بخش سرور هشیار مالی رو با PHP نوشتم تا نسخه‌های اندروید و وب به سرویس‌های مشترک وصل بشن.','I wrote the PHP backend for Hoshyar Mali to serve both the Android and web apps.'],'https://www.php.net/'],
+ ['wordpress','WP',['پنل مدیریت هشیار مالی رو با وردپرس ساختم. نوشته‌های وبلاگم رو هم با همین ابزار منتشر می‌کنم.','I built the Hoshyar Mali admin panel with WordPress. I also use it to publish my blog.'],'https://wordpress.org/','WordPress'],
+ ['django','Django',['برای ساخت بخش سرور جاب‌رادار، ربات و مینی‌اپ تلگرامی جست‌وجوی کار، از جنگو استفاده کردم.','I used Django for the backend of JobRadarIR, my Telegram bot and mini app for job searches.'],'https://www.djangoproject.com/'],
+ ['postgres','Postgres',['آگهی‌هایی رو که جاب‌رادار از چهار سایت کاریابی پیدا می‌کنه در PostgreSQL نگه می‌دارم.','JobRadarIR checks four recruitment sites. I store the listings it finds in PostgreSQL.'],'https://www.postgresql.org/','PostgreSQL'],
+ ['redis','Redis',['در جاب‌رادار از ردیس در کنار Celery برای صف‌بندی کارهای مربوط به بررسی آگهی‌ها استفاده کردم.','I paired Redis with Celery to queue job listing checks in JobRadarIR.'],'https://redis.io/'],
+
+ // Python, infrastructure and development tools
+ ['python','Python',['با پایتون اولین ربات‌های تلگرام و برنامه‌های ویندوزی‌م رو ساختم. هنوز هم برای خودکار کردن کارهای تکراری سراغش می‌رم.','I built my first Telegram bots and Windows apps in Python. I still use it to automate repetitive work.'],'https://www.python.org/'],
+ ['aiogram','aiogram',['برای ساخت جاب‌رادار و بازی‌رو از aiogram استفاده کردم. با بازی‌رو می‌تونی داخل گفت‌وگوی تلگرام بازی کنی.','I used aiogram for JobRadarIR and BaziRooBot. BaziRooBot lets you start a game inside a Telegram chat.'],'https://aiogram.dev/'],
+ ['pyrogram','Pyro',['با پایروگرام رباتی ساختم که برای گوشی و کامپیوتر تصویر پس‌زمینهٔ تصادفی پیشنهاد می‌ده.','I built a Telegram bot with Pyrogram that suggests random wallpapers for phones and computers.'],'https://docs.pyrogram.org/','Pyrogram'],
+ ['celery','Celery',['با Celery زمان‌بندی کردم که جاب‌رادار هر ۱۵ دقیقه آگهی‌های تازهٔ سایت‌های کاریابی رو بررسی کنه.','I set up Celery to check for new job listings every 15 minutes in JobRadarIR.'],'https://docs.celeryq.dev/'],
+ ['soup','BS4',['در جاب‌رادار با Beautiful Soup اطلاعات آگهی‌های شغلی رو از کد HTML صفحه‌ها استخراج می‌کنم.','I use Beautiful Soup in JobRadarIR to extract job listing details from HTML pages.'],'https://www.crummy.com/software/BeautifulSoup/','Beautiful Soup 4'],
+ ['docker','Docker',['سرویس‌های جاب‌رادار رو با داکر در کانتینرهای جدا اجرا می‌کنم تا هر بخش محیط خودش رو داشته باشه.','I run JobRadarIR services in separate Docker containers so each has its own environment.'],'https://www.docker.com/'],
+ ['nginx','Nginx',['در جاب‌رادار از Nginx برای هدایت درخواست‌های وب به سرور برنامه استفاده کردم.','I used Nginx to route web requests to the JobRadarIR application server.'],'https://nginx.org/','NGINX'],
+ ['bash','Bash',['در FullTools با بش چند ابزار خط فرمان لینوکس رو در یک منو کنار هم گذاشتم.','I wrote FullTools in Bash to bring several Linux command-line utilities together in one menu.'],'https://www.gnu.org/software/bash/'],
+ ['linux','Linux',['بخشی از وقتم رو به کار با خط فرمان لینوکس و تمرین برای آزمون LPIC-1 اختصاص می‌دم.','I spend part of my week on the Linux command line, preparing for the LPIC-1 exam.'],'https://www.kernel.org/'],
+ ['macos','macOS',['محیط اصلی برنامه‌نویسی‌مه. روی مک کد می‌نویسم و نسخه‌های مختلف اپ‌های فلاتر رو اجرا و بررسی می‌کنم.','My Mac is my main development environment. I use it to write code and test builds of my Flutter apps.'],'https://www.apple.com/macos/'],
+ ['git','Git',['تغییرهای هر نسخه رو با گیت ثبت می‌کنم تا بتونم روی امکانات جدید در شاخه‌های جداگانه کار کنم.','I track changes with Git and work on new features in separate branches.'],'https://git-scm.com/'],
+ ['github','GitHub',['کد نمونه‌کارهای فلاتر رو در گیت‌هاب منتشر می‌کنم تا بقیه هم بتونن اون‌ها رو اجرا و بررسی کنن.','I share my Flutter demos on GitHub so other developers can run them and explore the code.'],'https://github.com/erfanbanaei'],
+ ['actions','Actions',['با GitHub Actions بخشی از کارهای تکراری مخزن‌های نت‌پورتز و سایت شخصی‌ام رو خودکار کردم.','I automated recurring tasks in the NetPorts and personal website repositories with GitHub Actions.'],'https://github.com/features/actions','GitHub Actions'],
+ ['vscode','VS Code',['ویرایشگر روزمره‌ام برای کار با فلاتر، پایتون و وبه. کدنویسی، اجرا و اشکال‌زدایی رو همین‌جا انجام می‌دم.','VS Code is my everyday editor for Flutter, Python and web projects. It’s where I write, run and debug code.'],'https://code.visualstudio.com/','Visual Studio Code']
+]

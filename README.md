@@ -1,36 +1,25 @@
-# erfanbanaei.ir
+# [erfanbanaei.ir](https://erfanbanaei.ir/)
 
-Personal website of Erfan Banaei: portfolio, resume and the latest posts from [blog.erfanbanaei.ir](https://blog.erfanbanaei.ir). Persian at `/` (RTL), English at `/en`.
+Erfan Banaei’s bilingual portfolio. The Persian page is at `/` and the English page is at `/en/`. Both contain the project gallery, résumé, blog and contact links.
 
-Built with Next.js 16 (App Router, React 19), Tailwind CSS 4 and shadcn/ui, deployed on Vercel.
+## Build and test
 
-## Development
+Use Node.js 20 or newer. The site has no third-party build dependencies.
 
-Requires Node 20.9+.
-
-```bash
-npm install
-npm run dev            # http://localhost:3000
-npm run build          # production build (type-checks and validates all content)
-npm run blog:snapshot  # refresh the saved copy of the blog feed
-npm run assets         # regenerate favicon, app icons and the social share image
+```sh
+npm run build
 ```
 
-To use the dev server from another machine, list its hostname or IP in `.env.development.local`: `ALLOWED_DEV_ORIGINS=203.0.113.10`.
+This regenerates the HTML and favicon, then checks the JavaScript, local assets, project links and redirects in both languages. Run `npm test` to validate the current output without regenerating it.
 
-## Content
+## Editing the portfolio
 
-All content is in `content/` as bilingual JSON and Markdown (Persian and English in each entry); images and files are in `public/`. Every file is validated at build time, so a malformed edit fails the build with a message naming the file and field.
+- Edit `build.mjs` for the page layout and `content.mjs` for social links, jobs and fallback blog content.
+- Edit `portfolio.mjs` and `showcase.mjs` for the gallery and project details.
+- Edit `stack.mjs`, `icons.mjs` and `tech-icons.mjs` for skills and icons.
+- Keep the CSS, JavaScript, images, fonts and résumé in `dist/`. The build updates generated files in place. Keep this directory when rebuilding.
+- Commit source changes together with the regenerated files.
 
-| File | What |
-|---|---|
-| `site.json` | name, role, hero, about, socials, resume PDFs, blog URLs |
-| `projects/<slug>.md` | one file per project |
-| `skills.json`, `focus.json`, `experience.json`, `education.json`, `certificates.json`, `uses.json`, `testimonials.json`, `now.json` | the other sections |
-| `blog-snapshot.json` | generated fallback copy of the blog feed |
+## Hosting
 
-Blog posts come from the WordPress RSS feed (`site.json` → `blog.feedUrl`) with featured images from the WordPress REST API, refreshed hourly.
-
-## Deploying on Vercel
-
-Import this repository in Vercel (the framework is detected as Next.js) and set the environment variable `SITE_URL=https://erfanbanaei.ir`. Every push to `main` deploys.
+Vercel builds `main` using `npm run build` and serves `dist/`. Old section and project URLs lead to the corresponding location on the new site. The previous Next.js source is preserved on [V3](https://github.com/erfanbanaei/erfanbanaei_ir/tree/V3).
