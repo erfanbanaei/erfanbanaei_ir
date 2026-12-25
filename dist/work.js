@@ -219,6 +219,14 @@
 
   const templates = [...document.querySelectorAll('template[data-detail]')]
   let returnPosition = null
+  // A new interaction after dismissal takes precedence over history's
+  // pending scroll restoration, even if the next frame hasn't run yet.
+  function cancelRestore(){
+    if(!modal.open) returnPosition=null
+  }
+  for(const type of ['pointerdown','wheel','touchstart','keydown','click']){
+    window.addEventListener(type,cancelRestore,{capture:true,passive:true})
+  }
   function show(i, fromHash=false) {
     if (!fromHash) {
       // Keep the actual scroll offset, even when a partially visible device was clicked.
@@ -284,9 +292,9 @@
     if(event?.oldURL.includes('#project-') && !location.hash.startsWith('#project-')){
       if(modal.open)modal.close()
       const saved=returnPosition
-      returnPosition=null
       if(saved)requestAnimationFrame(()=>{
-        if(modal.open) return
+        if(modal.open || returnPosition!==saved) return
+        returnPosition=null
         if(saved.slide!=null && !pin.hidden) jump(saved.slide,'instant')
         else window.scrollTo({top:saved.top,behavior:'instant'})
         if(pin.hidden) return
