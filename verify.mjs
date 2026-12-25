@@ -48,6 +48,17 @@ for(const lang of ['fa','en']){
  for(const [,id] of html.matchAll(/(?:aria-controls="|href="#)([^"]+)"/g))assert(ids.includes(id)||projects.some(p=>id==='project-'+p.slug),id)
  const slides=[...html.matchAll(/data-slide="([^"]+)"/g)].map(m=>m[1])
  assert.deepEqual(slides,['work','work-heshiyar-mali','work-random','work-qr-code','websites','work-tendohub'])
+ // Static cards and animated devices share the same ordered deep links.
+ const slideAnchors=[...html.matchAll(/id="([^"]+)" class="work-anchor"/g)].map(m=>m[1])
+ assert.deepEqual(slideAnchors,slides.slice(1))
+ const cards=[...html.matchAll(/class="project" data-item="(\d+)"/g)].map(m=>Number(m[1]))
+ assert.deepEqual(cards,gallery.map((_,i)=>i))
+ const namedLinks=[...outsideTemplates.matchAll(/<a class="(?:bot-link|language)" [^>]*aria-label="([^"]+)"[^>]*>(.*?)<\/a>/gs)]
+ assert.equal(namedLinks.length,moreProjects.length+1)
+ for(const [,label,body] of namedLinks){
+   const visible=body.replace(/<svg[\s\S]*?<\/svg>/g,'').trim()
+   assert(visible && label.includes(visible),label)
+ }
  for(const anchor of slides)assert(ids.includes(anchor),anchor)
  for(const [,path] of html.matchAll(/(?:href|src|srcset)="(\/[^"]*)"/g)){
    assert(statSync(join('dist',path,path.endsWith('/')?'index.html':'')).size>0,path)

@@ -9,7 +9,6 @@ html{scrollbar-gutter:stable}
   --depth:calc(var(--width) * .09);
   position:relative;
   isolation:isolate;
-  scroll-margin-top:0;
 }
 .hero + .work::before {
   content:""; position:absolute; inset:0 0 auto; margin:auto;
@@ -192,7 +191,8 @@ html:has(.work-dialog[open]){overflow:hidden}
 
 /* The web projects occupy the next two positions on the same 3D track. */
 .work-anchor{position:absolute;inset-block-start:calc(var(--slide) * var(--step));width:1px;height:1px;pointer-events:none}
-.work:not(.is-ready) .work-anchor{top:0}
+.work-static .project{position:relative;scroll-margin-top:var(--bar)}
+.work-static .work-anchor{top:0}
 .work-device[data-web]{
   --width:min(61vw,calc(var(--stage) * .955),1100px);
   --height:calc(var(--width) * .742);
@@ -413,4 +413,13 @@ html:has(.work-dialog[open]){overflow:hidden}
  .work-pin[data-web-active] .work-label{max-width:31vw}
  .work-pin[data-web-active] .live-links a{min-height:36px}
  .work-pin[data-web-active] .work-label span{display:none}
+ .work-count{top:12px}
+ .work-device[data-web]{top:46%;--width:min(54vw,calc(var(--stage) * .90))}
+ .work-pin[data-web-active] .live-links{width:fit-content}
+}
+@media(max-height:520px) and (orientation:landscape) and (max-width:640px){
+ .work-dots{bottom:0;gap:0}
+ .work-dots button{width:26px;height:36px}
+ .work-pin[data-web-active] .work-label{max-width:27vw}
+ .work-pin[data-web-active] .live-links{flex-direction:column;align-items:flex-start;gap:2px;margin-top:3px}
 }

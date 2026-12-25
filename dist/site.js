@@ -336,6 +336,8 @@ function installThemeMotion() {
         copyPin.style.top=livePin.getBoundingClientRect().top-$('.work').getBoundingClientRect().top+'px'
         copyPin.querySelector('canvas').getContext('2d')?.drawImage(livePin.querySelector('canvas'),0,0)
       }
+      // The visual layer must not trigger autofocus or create a second dialog.
+      sheet.querySelectorAll('dialog, template').forEach(el=>el.remove())
       for(const el of sheet.querySelectorAll('[id]')){
         if(el.tagName.toLowerCase()==='filter')el.remove()
         else el.removeAttribute('id')
@@ -447,7 +449,9 @@ function readScroll(){
   const bar=header.offsetHeight
   const maxY=document.documentElement.scrollHeight-height
   const ratio=Math.max(0, Math.min(1,window.scrollY/Math.max(1,maxY)))
-  const current=ratio>.999?sections.at(-1):sections.findLast(s=>s.getBoundingClientRect().top<=bar+height*.31)||sections[0]
+  // Keep the marker inside short sections even on tall tablets.
+  const marker=bar+Math.min(240,height*.31)
+  const current=ratio>.999?sections.at(-1):sections.findLast(s=>s.getBoundingClientRect().top<=marker)||sections[0]
   if(current!==currentSection){
     currentSection=current
     for(const a of sectionLinks){

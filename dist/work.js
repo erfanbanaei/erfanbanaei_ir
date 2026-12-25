@@ -10,6 +10,8 @@
   const counter = pin.querySelector('.work-count span')
   const index = document.querySelector('.work-list')
   const fallback = section.querySelector('.work-static')
+  const cards = [...fallback.querySelectorAll('.project')]
+  const anchors = [...section.querySelectorAll('.work-anchor')]
   const tip = pin.querySelector('.work-tip')
   const modal = document.querySelector('.work-dialog')
   const detail = modal.querySelector('.work-content')
@@ -28,7 +30,7 @@
 
   // Scroll distance and index come from the same measurements, including after a rotation.
   function measure(event) {
-    if (pin.hidden) return
+    if (pin.hidden) return readPosition()
     const w=pin.clientWidth, h=pin.clientHeight, bar=header.offsetHeight
     const stride=Math.max(1,(section.offsetHeight-h)/last)
     const resized=W!==w || H!==h || stride!==step || bar!==inset
@@ -48,8 +50,27 @@
     pos = dest
     render()
   }
+  // The static layout can show several cards per row. Keep a linked card
+  // selected while that row is visible, including when switching languages.
+  function readGrid(){
+    const bar=header.offsetHeight, area=fallback.getBoundingClientRect()
+    const line=bar+Math.min(160,(innerHeight-bar)*.45)
+    inTrack=area.top<=line && area.bottom>line
+    if(!inTrack) return
+    const bounds=cards.map(card=>card.getBoundingClientRect())
+    const linked=devices.findIndex(d=>'#'+d.dataset.slide===location.hash)
+    const first=bounds.findIndex(b=>b.bottom>line)
+    const row=first<0 ? last : first
+    const i=[linked,Math.round(dest),row].find(i=>bounds[i]?.top===bounds[row].top)
+    dest=i
+    const slide=devices[i].dataset.slide
+    if(section.dataset.slide===slide) return
+    section.dataset.slide=slide
+    window.dispatchEvent(new Event('gallerychange'))
+  }
   function readPosition() {
-    if (pin.hidden || modal.open) return
+    if (modal.open) return
+    if (pin.hidden) return readGrid()
     const at = (inset - section.getBoundingClientRect().top) / step
     inTrack = at>=-.002 && at<=last+.002
     dest = clamp(at, 0, last)
@@ -278,7 +299,10 @@
     const target = devices.findIndex(d=>'#'+d.dataset.slide===location.hash)
     if(target>0){
       if(modal.open)modal.close()
-      if(pin.hidden) fallback.querySelectorAll('.project')[target].scrollIntoView({block:'center',behavior:'instant'})
+      if(pin.hidden){
+        cards[target].scrollIntoView({block:'start',behavior:'instant'})
+        readGrid()
+      }
       else jump(target,'instant')
       return
     }
@@ -300,7 +324,7 @@
       dest = pos = i
       render()
     } else {
-      fallback.querySelectorAll('button')[i].scrollIntoView({block:'center',behavior:'instant'})
+      cards[i].scrollIntoView({block:'start',behavior:'instant'})
     }
     show(i,true)
   }
@@ -399,10 +423,13 @@
     }
   }
   function animate(now) {
-    const dt = clamp(now-lastTime,1,65)
+    const dt = Math.max(1,now-lastTime)
     lastTime = now
     if (changed || Math.abs(dest-pos) > .0001) {
-      pos += (dest-pos) * (1-Math.exp(-dt/(tight.matches?54:76)))
+      // After a long frame or a fast flick, don't play back a backlog of
+      // unrelated projects. Keep normal scroll easing in both directions.
+      const gap=(dest-pos)*Math.exp(-dt/(tight.matches?54:76))
+      pos = dt>160 ? dest : dest-clamp(gap,-.48,.48)
       if (Math.abs(dest-pos)<.0002) pos = dest
       render()
     }
@@ -426,21 +453,36 @@
     if (visible) {readPosition();pos=dest;render();start()}
     else stop()
   })
-  function configure() {
+  function configure(event) {
+    const keep=event?.type==='change' && inTrack && !modal.open ? Math.round(dest) : null
     stop()
     observer.disconnect()
+    visible=false
     const useGallery = !motion.matches && typeof modal.showModal === 'function'
     pin.hidden = index.hidden = !useGallery
     fallback.hidden = useGallery
     section.classList.toggle('is-ready',useGallery)
+    // Browsers resolve fragments again at load. Make each anchor physically
+    // follow its static card, so a deep link cannot fall back to the first one.
+    anchors.forEach((anchor,i)=>{
+      if(useGallery) section.insertBefore(anchor,pin)
+      else cards[i+1].prepend(anchor)
+    })
     if (!useGallery) {
       delete section.dataset.slide
       active=-1
       dots.forEach(dot=>dot.removeAttribute('aria-current'))
       devices.forEach(device=>device.tabIndex=-1)
+      if(keep!==null) cards[keep].scrollIntoView({block:'start',behavior:'instant'})
+      readPosition()
       return
     }
     measure()
+    if(keep!==null) {
+      jump(keep,'instant')
+      readPosition()
+      render()
+    }
     observer.observe(pin)
   }
   window.addEventListener('scroll',readPosition,{passive:true})

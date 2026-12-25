@@ -19,7 +19,7 @@ export function showcase(en){
     </picture>`
  const browserBar=p=>`<span class="window-header"><i></i><span>${I('globe')}${new URL(p.website).hostname}</span></span>`
  const slideId=(p,i)=>i===0?'work':i===featured.length?'websites':'work-'+p.slug
- const devices=gallery.map((p,i)=>`<button class="work-device" ${controls} data-item="${i}" data-slide="${slideId(p,i)}" data-app="${p.image}" ${websites.includes(p)?'data-web':''} aria-label="${open(p)}" tabindex="-1">
+ const devices=gallery.map((p,i)=>`<button class="work-device" ${controls} data-item="${i}" data-slide="${slideId(p,i)}" data-app="${p.image}" ${websites.includes(p)?'data-web':''} aria-label="${open(p)}${websites.includes(p)?' · '+new URL(p.website).hostname:''}" tabindex="-1">
     <span class="work-housing" aria-hidden="true">${Array.from({length:10},(_,k)=>`<span style="--slice:${k+1}"></span>`).join('')}<i></i><i></i></span>
     <span class="work-glass" aria-hidden="true"><span class="work-screen">${websites.includes(p)?browserBar(p)+siteImage(p):`<img src="${asset(first(p))}" decoding="async" alt="" draggable="false">`}</span></span>
    </button>`).join('')
@@ -100,7 +100,7 @@ export function showcase(en){
      <span class="record-icon">${I(p.icon)}</span>
      <span class="record-name"><strong>${t(p.name)}</strong><span>${t(p.summary)}</span></span>
    </button>
-   <a class="bot-link" href="${p.telegram}" ${out} aria-label="${T('اجرای ربات ','Open ')+t(p.name)+T(' در تلگرام',' in Telegram')}">${I('telegram')}${T('اجرای ربات در تلگرام','Open in Telegram')}</a>
+   <a class="bot-link" href="${p.telegram}" ${out} aria-label="${T('اجرای ربات در تلگرام','Open in Telegram')} · ${t(p.name)}">${I('telegram')}${T('اجرای ربات در تلگرام','Open in Telegram')}</a>
  </article>`).join('')
  return `<section class="work" id="work" aria-labelledby="work-heading" style="--steps:${gallery.length-1}">
     ${gallery.map((p,i)=>i?`<span id="${slideId(p,i)}" class="work-anchor" style="--slide:${i}" aria-hidden="true"></span>`:'').join('')}

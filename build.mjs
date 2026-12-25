@@ -26,7 +26,7 @@ for (const en of [0,1]){
     ${logo}
     <nav id="nav" aria-label="${T('منوی اصلی','Main menu')}">${Object.keys(labels).slice(0,-1).map(navlink).join('')}<span class="mobile-contact">${navlink('contact')}</span></nav>
     <div class="utilities">${contactLink}<div class="toggles"><button class="bare theme" aria-label="${T('حالت تیره','Dark mode')}" aria-pressed="false">${I('moon')}${I('sun')}</button><span class="vr"></span>
-    <a class="language" href="${alt}" hreflang="${en?'fa':'en'}" lang="${en?'fa':'en'}" aria-label="${T('English','فارسی')}">${T('EN','فا')}</a></div>
+    <a class="language" href="${alt}" hreflang="${en?'fa':'en'}" lang="${en?'fa':'en'}" aria-label="${T('EN · English','فا · فارسی')}">${T('EN','فا')}</a></div>
     <button class="bare hamburger" aria-label="${T('منو','Menu')}" aria-expanded="false" aria-controls="nav">${I('menu')}${I('close')}</button></div>
     <div class="progress" aria-hidden="true"></div></div></header>`
  const footer=`<footer><div class="frame">
